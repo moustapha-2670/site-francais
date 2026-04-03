@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Français PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="quiz-container">
+        <h1>Quiz Français 🇫🇷</h1>
+
+        <div class="progress-bar">
+            <div id="progress"></div>
+        </div>
+
+        <h3 id="timer">Temps: 30s</h3>
+
+        <div id="quiz"></div>
+
+        <h2 id="score"></h2>
+        <button id="restart" onclick="restartQuiz()">Recommencer 🔄</button>
+    </div>
+
+    <script>
+
+        const questions = [
+            {
+                q: "Quelle est la capitale de la France ?",
+                answers: ["Paris", "Lyon"],
+                correct: 0
+            },
+            {
+                q: "Comment dire 'Hello' en français ?",
+                answers: ["Bonjour", "Merci"],
+                correct: 0
+            },
+            {
+                q: "Quel est le drapeau de la France ?",
+                answers: ["Bleu Blanc Rouge", "Rouge Jaune Vert"],
+                correct: 0
+            },
+            {
+                q: "Quel monument célèbre est à Paris ?",
+                answers: ["Tour Eiffel", "Big Ben"],
+                correct: 0
+            }
+        ];
+
+        let index = 0;
+        let score = 0;
+        let time = 30;
+        let timer;
+
+        function loadQuestion() {
+            if (index >= questions.length) {
+                endQuiz();
+                return;
+            }
+
+            let q = questions[index];
+
+            document.getElementById("quiz").innerHTML = `
+        <div class="question">
+            <p>${q.q}</p>
+            ${q.answers.map((a, i) =>
+                `<button onclick="check(${i})">${a}</button>`
+            ).join("")}
+        </div>
+    `;
+
+            updateProgress();
+        }
+
+        function check(i) {
+            let buttons = document.querySelectorAll("button");
+
+            buttons.forEach(b => b.disabled = true);
+
+            if (i === questions[index].correct) {
+                score++;
+                buttons[i].style.background = "green";
+            } else {
+                buttons[i].style.background = "red";
+            }
+
+            setTimeout(() => {
+                index++;
+                loadQuestion();
+            }, 1000);
+        }
+
+        function updateProgress() {
+            let percent = (index / questions.length) * 100;
+            document.getElementById("progress").style.width = percent + "%";
+        }
+
+        function startTimer() {
+            timer = setInterval(() => {
+                time--;
+                document.getElementById("timer").innerText = "Temps: " + time + "s";
+
+                if (time <= 0) {
+                    clearInterval(timer);
+                    endQuiz();
+                }
+            }, 1000);
+        }
+
+        function endQuiz() {
+            clearInterval(timer);
+            document.getElementById("quiz").innerHTML = "";
+            document.getElementById("score").innerHTML =
+                "🎉 Score final: " + score + "/" + questions.length;
+        }
+
+        function restartQuiz() {
+            index = 0;
+            score = 0;
+            time = 30;
+            loadQuestion();
+            startTimer();
+        }
+
+        loadQuestion();
+        startTimer();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Joueurs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>👥 Joueurs & Classement</h1>
+    </header>
+
+    <section>
+
+        <h2>Ajouter un joueur</h2>
+
+        <input type="text" id="name" placeholder="Nom du joueur">
+        <input type="number" id="scoreInput" placeholder="Score">
+        <button onclick="addPlayer()">Ajouter</button>
+
+        <h2>🏆 Classement</h2>
+
+        <table id="table">
+            <tr>
+                <th>Nom</th>
+                <th>Score</th>
+            </tr>
+        </table>
+
+    </section>
+
+    <script>
+
+        let players = [];
+
+        function addPlayer() {
+            let name = document.getElementById("name").value;
+            let score = document.getElementById("scoreInput").value;
+
+            if (name === "" || score === "") {
+                alert("Remplis les champs !");
+                return;
+            }
+
+            players.push({ name, score: parseInt(score) });
+
+            // Trier par score
+            players.sort((a, b) => b.score - a.score);
+
+            display();
+        }
+
+        function display() {
+            let table = document.getElementById("table");
+
+            table.innerHTML = `
+    <tr>
+        <th>Nom</th>
+        <th>Score</th>
+    </tr>`;
+
+            players.forEach(p => {
+                table.innerHTML += `
+        <tr>
+            <td>${p.name}</td>
+            <td>${p.score}</td>
+        </tr>`;
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>
